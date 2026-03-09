@@ -1,97 +1,49 @@
-# 🛒 SQL-Python E-Commerce Project
-End-to-end e-commerce data analysis using Python &amp; MySQL. Covers data ingestion, cleaning, and 15 SQL queries (basic to advanced) — including moving averages, YoY growth, customer retention rate, and top spender rankings. Visualized with Matplotlib &amp; Seaborn.
-📌 Project Overview
-This project performs end-to-end data analysis on a real-world e-commerce dataset using Python and MySQL. It covers everything from raw data ingestion and cleaning to advanced SQL querying and data visualization — simulating the work of a data analyst working with a live transactional database.
-The dataset is inspired by the Brazilian E-Commerce (Olist) public dataset and includes customers, orders, products, sellers, payments, and geolocation data.
+# SQL-PYTHON-ECOMMERCE PROJECT
 
-🗂️ Dataset Description
-The project works with the following CSV files loaded into a MySQL database:
-TableDescriptioncustomers.csvCustomer IDs, cities, states, zip codesorders.csvOrder IDs, status, timestampsorder_items.csvProducts per order, seller, price, freightproducts.csvProduct categories, dimensions, weightpayments.csvPayment types, installments, payment valuesellers.csvSeller IDs, cities, statesgeolocation.csvZip code lat/lng mapping
+## 📌 Project Overview
+This project focuses on building a robust data pipeline and performing deep-dive analytics for an e-commerce platform. It showcases the use of **Python** for data preprocessing and database management, and **SQL** for performing complex business intelligence queries.
 
-🛠️ Tech Stack
+## 🛠️ Tech Stack
+- **Language:** Python 3.x
+- **Database:** MySQL
+- **Libraries:**
+  - `pandas`: Data manipulation and cleaning
+  - `mysql-connector-python`: Database connectivity
+  - `matplotlib` & `seaborn`: Data visualization
+  - `os`: File path management
 
-Python 3.x
-MySQL — relational database for storing and querying data
-mysql-connector-python — Python–MySQL bridge
-Pandas — data manipulation and DataFrame handling
-Matplotlib & Seaborn — data visualization
-Jupyter Notebook — interactive analysis environment
+## 📂 Dataset Details
+The project utilizes a comprehensive e-commerce dataset consisting of the following tables:
+- **Customers:** Unique identifiers and location details (city, state).
+- **Orders:** Order status, timestamps (purchase, delivery, etc.).
+- **Order Items:** Product-level data per order, including prices and freight.
+- **Payments:** Payment methods, installments, and transaction values.
+- **Products:** Categories and physical attributes.
+- **Sellers:** Seller locations and IDs.
+- **Geolocation:** Detailed zip code coordinates.
 
+## 🚀 Key Features
+### 1. Automated Data Ingestion
+- Dynamically generates SQL schemas based on CSV headers.
+- Handles data type mapping (INT, FLOAT, TEXT, DATETIME).
+- Manages missing values (NaN) for seamless SQL insertion.
 
-📊 Analysis Breakdown
-🟢 Basic Queries
+### 2. Business Intelligence Queries
+The project answers critical business questions through three levels of complexity:
+- **Basic:** Unique city counts, 2017 order volumes, and state-wise customer distribution.
+- **Intermediate:** Monthly trends for 2018, category revenue contribution, and seller rankings by revenue.
+- **Advanced:** - **Moving Averages:** Tracking customer spending patterns over time.
+  - **Growth Metrics:** Year-over-Year (YoY) sales growth rates.
+  - **Customer Retention:** Calculating the percentage of repeat buyers within a 6-month window.
+  - **Top Performers:** Identifying the top 3 high-spending customers per year.
 
-List all unique cities where customers are located
-Count the number of orders placed in 2017
-Find the total sales per product category
-Calculate the percentage of orders paid in installments
-Count the number of customers from each state
+## 📊 Visualizations
+The notebook includes several graphical representations, such as:
+- **Bar Plots:** Comparing top customer spending across different years.
+- **Retention Analysis:** Visualizing customer loyalty trends.
 
-🟡 Intermediate Queries
-
-Calculate the number of orders per month in 2018
-Find the average number of products per order, grouped by customer city
-Calculate the percentage of total revenue contributed by each product category
-Identify the correlation between product price and purchase frequency
-Calculate total revenue per seller and rank them by revenue
-
-🔴 Advanced Queries
-
-Calculate the moving average of order values for each customer over their order history
-Calculate cumulative sales per month for each year
-Calculate year-over-year growth rate of total sales
-Calculate the customer retention rate (repeat purchases within 6 months)
-Identify the top 3 customers by spending in each year
-
-
-🚀 How to Run This Project
-1. Clone the Repository
-bashgit clone https://github.com/your-username/sql-python-ecommerce.git
-cd sql-python-ecommerce
-2. Install Required Libraries
-bashpip install pandas matplotlib seaborn mysql-connector-python jupyter
-3. Set Up MySQL Database
-
-Create a MySQL database (e.g., ecommerce)
-Update the connection credentials in the notebook:
-
-pythonconn = mysql.connector.connect(
-    host="localhost",
-    user="your_username",
-    password="your_password",
-    database="ecommerce"
-)
-4. Load the Data
-The notebook automatically reads the CSV files, handles missing values, and loads them into MySQL tables.
-5. Run the Notebook
-bashjupyter notebook python_sql_ecommerce.ipynb
-
-📁 Project Structure
-sql-python-ecommerce/
-│
-├── python_sql_ecommerce.ipynb   # Main Jupyter Notebook
-├── customers.csv
-├── orders.csv
-├── order_items.csv
-├── products.csv
-├── payments.csv
-├── sellers.csv
-├── geolocation.csv
-└── README.md
-
-📈 Sample Visualizations
-The project includes bar charts, line graphs, and correlation plots for insights such as:
-
-Monthly order trends
-Revenue by product category
-Top-spending customers per year
-Seller revenue rankings
-Year-over-year sales growth
-
-
-🔍 Key Insights
-
-Identified the highest-revenue product categories and top-performing sellers
-Revealed monthly and yearly order trends with cumulative sales tracking
-Measured customer retention and loyalty behavior over time
-Uncovered the correlation between product pricing and purchase volume
+## 📂 Project Structure
+```text
+├── Target_sales_dataset/      # Folder containing raw CSV files
+├── python+sql_ecommerce.ipynb # Main Jupyter Notebook with code and analysis
+└── README.md                  # Project documentation
